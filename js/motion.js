@@ -24,11 +24,11 @@
   let currentScreen = 'home';
 
   const SCREEN_TITLES = {
-    home: 'ESTUDIO DOCUMENTAL',
-    anexos: 'ANEXOS PDF',
-    unir: 'UNIR PDF',
-    editor: 'EDITOR VECTORIAL',
-    foliar: 'FOLIADOR JUDICIAL',
+    home: 'Documentos',
+    anexos: 'Anexos PDF',
+    unir: 'Unir PDF',
+    editor: 'Editar PDF',
+    foliar: 'Foliar PDF',
   };
 
   const WORKSPACE_ROOTS = {
@@ -115,15 +115,14 @@
     if (gsap && !prefersReducedMotion) {
       gsap.fromTo(
         toast,
-        { opacity: 0, y: 18, scale: 0.94 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.8)' }
+        { opacity: 0, y: 14, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power3.out' }
       );
       window.setTimeout(() => {
         gsap.to(toast, {
           opacity: 0,
-          y: -10,
-          scale: 0.96,
-          duration: 0.28,
+          y: -8,
+          duration: 0.24,
           ease: 'power2.in',
           onComplete: () => toast.remove(),
         });
@@ -163,8 +162,8 @@
       if (paneEl) {
         gsap.fromTo(
           paneEl,
-          { opacity: 0.2, y: 10 },
-          { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' }
+          { opacity: 0.25, y: 8 },
+          { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' }
         );
       }
     }
@@ -248,13 +247,13 @@
 
     gsap.fromTo(
       targets,
-      { opacity: 0, y: 12 },
+      { opacity: 0, y: 10 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.36,
-        stagger: isMobileViewport() ? 0 : 0.05,
-        ease: 'power3.out',
+        duration: 0.34,
+        stagger: isMobileViewport() ? 0 : 0.045,
+        ease: 'expo.out',
         clearProps: 'transform,opacity',
       }
     );
@@ -264,44 +263,45 @@
     if (!gsap || prefersReducedMotion) return;
 
     const mobile = isMobileViewport();
-    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+
     tl.fromTo(
       '.studio-nav',
-      { y: -16, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.48, clearProps: 'transform' }
+      { y: -14, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, clearProps: 'transform' }
     )
       .fromTo(
         '.launcher-header .kinetic-line',
         { yPercent: 112, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: mobile ? 0.68 : 0.85, stagger: 0.09, clearProps: 'transform' },
+        { yPercent: 0, opacity: 1, duration: mobile ? 0.65 : 0.82, stagger: 0.09, clearProps: 'transform' },
         '-=0.25'
       )
       .fromTo(
         '.hero-anim',
-        { y: 18, opacity: 0 },
+        { y: 16, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.55, stagger: 0.07, clearProps: 'transform' },
         '-=0.45'
       )
       .fromTo(
         '.polaroid-card',
-        { y: 26, opacity: 0, scale: 0.97 },
+        { y: 28, opacity: 0, rotation: 2 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
-          duration: 0.58,
-          stagger: mobile ? 0.055 : 0.075,
-          ease: 'power3.out',
+          rotation: 0,
+          duration: 0.68,
+          stagger: mobile ? 0.055 : 0.065,
+          ease: 'expo.out',
           clearProps: 'transform',
         },
-        '-=0.38'
+        '-=0.42'
       );
 
     if (mobile && mobileLauncherDock) {
       gsap.fromTo(
         mobileLauncherDock,
         { yPercent: 100, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform' }
+        { yPercent: 0, opacity: 1, duration: 0.42, ease: 'expo.out', clearProps: 'transform' }
       );
     }
 
@@ -310,7 +310,7 @@
       if (len > 0) {
         gsap.to(p, {
           strokeDashoffset: 0,
-          duration: 1.0,
+          duration: 0.9,
           delay: 0.45 + idx * 0.14,
           ease: 'power2.inOut',
         });
@@ -341,15 +341,15 @@
 
     tl.to(strokes, {
       strokeDashoffset: 0,
-      duration: 0.62,
-      stagger: 0.05,
+      duration: 0.55,
+      stagger: 0.045,
       ease: 'power2.inOut',
     })
       .to(
         preloaderBar,
         {
           scaleX: 1,
-          duration: 0.66,
+          duration: 0.58,
           ease: 'power2.inOut',
         },
         0.05
@@ -358,7 +358,7 @@
         progress,
         {
           val: 100,
-          duration: 0.66,
+          duration: 0.58,
           ease: 'power2.inOut',
           onUpdate: () => {
             if (preloaderCounter) {
@@ -370,10 +370,10 @@
       )
       .to(preloaderEl, {
         clipPath: 'inset(0% 0% 100% 0%)',
-        duration: 0.56,
-        ease: 'power4.inOut',
+        duration: 0.52,
+        ease: 'expo.inOut',
         onStart: () => {
-          window.setTimeout(animateHeroEntrance, 160);
+          window.setTimeout(animateHeroEntrance, 140);
         },
       });
   }
@@ -381,7 +381,7 @@
   function startDesktopLenis() {
     if (!Lenis || !gsap || prefersReducedMotion || lenis) return;
     lenis = new Lenis({
-      duration: 1.12,
+      duration: 1.08,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -422,7 +422,7 @@
         if (!target) return;
         e.preventDefault();
         if (lenis) {
-          lenis.scrollTo(target, { offset: -76 });
+          lenis.scrollTo(target, { offset: -72 });
         } else {
           target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         }
@@ -436,49 +436,6 @@
     mm.add('(min-width: 901px)', () => {
       startDesktopLenis();
 
-      gsap.to('.ambient-parallax-a', {
-        y: -70,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#launcher-screen',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1,
-        },
-      });
-      gsap.to('.ambient-parallax-b', {
-        y: -120,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#launcher-screen',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1.2,
-        },
-      });
-      gsap.to('.ambient-orb-indigo', {
-        y: 140,
-        x: 60,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#launcher-screen',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1.4,
-        },
-      });
-      gsap.to('.ambient-orb-cyan', {
-        y: -140,
-        x: -60,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#launcher-screen',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1.4,
-        },
-      });
-
       const wfPath = document.querySelector('.workflow-connector-active');
       const wfLen = prepareSvgStroke(wfPath);
       if (wfPath && wfLen > 0) {
@@ -489,7 +446,7 @@
             trigger: '#workflow-showcase',
             start: 'top 78%',
             end: 'bottom 68%',
-            scrub: 0.8,
+            scrub: 0.7,
           },
         });
       }
@@ -513,7 +470,7 @@
             yPercent: 0,
             opacity: 1,
             duration: 0.72,
-            ease: 'power4.out',
+            ease: 'expo.out',
             clearProps: 'transform',
             scrollTrigger: {
               trigger: line.closest('.section-header-block') || line,
@@ -526,14 +483,14 @@
 
       gsap.fromTo(
         '.workflow-step',
-        { y: 28, opacity: 0, scale: 0.97 },
+        { y: 24, opacity: 0, rotation: 1 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
-          duration: 0.6,
+          rotation: 0,
+          duration: 0.62,
           stagger: 0.1,
-          ease: 'power3.out',
+          ease: 'expo.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: '.workflow-steps',
@@ -545,14 +502,14 @@
 
       gsap.fromTo(
         '.bento-card',
-        { y: 26, opacity: 0, scale: 0.97 },
+        { y: 22, opacity: 0, rotation: 0.8 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
+          rotation: 0,
           duration: 0.6,
           stagger: 0.08,
-          ease: 'power3.out',
+          ease: 'expo.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: '.specs-bento',
@@ -561,88 +518,33 @@
           },
         }
       );
-
-      gsap.to('.ambient-spline-1', {
-        y: -10,
-        duration: 6.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-      gsap.to('.ambient-spline-2', {
-        y: 12,
-        duration: 8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
     });
   }
 
   function initMicroInteractions() {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !gsap) return;
 
-    const isDesktopPointer =
-      window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // Ilustraciones vivas en tinta al pasar el cursor en tarjetas con trazos SVG
+    document.querySelectorAll('.polaroid-card').forEach((card) => {
+      const inkPaths = card.querySelectorAll('.card-sign-path, .card-folio-path');
+      if (!inkPaths.length) return;
+      card.addEventListener('mouseenter', () => {
+        inkPaths.forEach((p, idx) => {
+          const len = prepareSvgStroke(p);
+          if (len > 0) {
+            gsap.to(p, {
+              strokeDashoffset: 0,
+              duration: 0.65,
+              delay: idx * 0.12,
+              ease: 'power2.out',
+              overwrite: 'auto',
+            });
+          }
+        });
+      });
+    });
 
-    if (isDesktopPointer) {
-      let rafPending = false;
-      let lastX = 0;
-      let lastY = 0;
-      let lastTarget = null;
-      let activeMagnetic = null;
-
-      window.addEventListener(
-        'pointermove',
-        (e) => {
-          if (isMobileViewport()) return;
-          lastX = e.clientX;
-          lastY = e.clientY;
-          lastTarget = e.target;
-          if (rafPending) return;
-          rafPending = true;
-
-          window.requestAnimationFrame(() => {
-            rafPending = false;
-            const glowEl = lastTarget?.closest?.('.glow-surface');
-            if (glowEl) {
-              const rect = glowEl.getBoundingClientRect();
-              glowEl.style.setProperty('--mx', `${lastX - rect.left}px`);
-              glowEl.style.setProperty('--my', `${lastY - rect.top}px`);
-            }
-
-            const magEl = lastTarget?.closest?.('.magnetic');
-            if (activeMagnetic && activeMagnetic !== magEl && gsap) {
-              gsap.to(activeMagnetic, {
-                x: 0,
-                y: 0,
-                duration: 0.36,
-                ease: 'power3.out',
-                overwrite: 'auto',
-              });
-              activeMagnetic = null;
-            }
-
-            if (magEl && gsap && !magEl.disabled) {
-              activeMagnetic = magEl;
-              const rect = magEl.getBoundingClientRect();
-              const strength = magEl.classList.contains('polaroid-card') ? 6 : 8;
-              const dx = ((lastX - rect.left) / Math.max(1, rect.width) - 0.5) * strength;
-              const dy = ((lastY - rect.top) / Math.max(1, rect.height) - 0.5) * strength;
-              gsap.to(magEl, {
-                x: dx,
-                y: dy,
-                duration: 0.28,
-                ease: 'power2.out',
-                overwrite: 'auto',
-              });
-            }
-          });
-        },
-        { passive: true }
-      );
-    }
-
+    // Feedback táctil físico inmediato al tocar o hacer clic
     const touchSelector =
       '.btn-primary, .btn-secondary, .seg-btn, .corner-btn, .dpad-btn, .back-btn, .editor-tool-btn, .foliar-ink-btn, .mobile-dock-btn, .polaroid-card';
 
@@ -655,14 +557,12 @@
         if (!el || el.disabled) return;
         pressedEl = el;
         el.classList.add('is-pressed');
-        if (gsap) {
-          gsap.to(el, {
-            scale: 0.96,
-            duration: 0.1,
-            ease: 'power2.out',
-            overwrite: 'auto',
-          });
-        }
+        gsap.to(el, {
+          scale: 0.97,
+          duration: 0.1,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
       },
       { passive: true }
     );
@@ -672,15 +572,13 @@
       const target = pressedEl;
       pressedEl = null;
       target.classList.remove('is-pressed');
-      if (gsap) {
-        gsap.to(target, {
-          scale: 1,
-          duration: 0.32,
-          ease: 'back.out(2.2)',
-          overwrite: 'auto',
-          clearProps: 'transform',
-        });
-      }
+      gsap.to(target, {
+        scale: 1,
+        duration: 0.28,
+        ease: 'power3.out',
+        overwrite: 'auto',
+        clearProps: 'transform',
+      });
     };
 
     document.addEventListener('pointerup', releaseTouch, { passive: true });
@@ -776,7 +674,7 @@
     isTransitioning = true;
 
     if (curtainLabel) {
-      curtainLabel.textContent = SCREEN_TITLES[screenName] || 'DOCUMENTOS';
+      curtainLabel.textContent = SCREEN_TITLES[screenName] || 'Documentos';
     }
 
     const tl = gsap.timeline({
@@ -789,7 +687,7 @@
     tl.fromTo(
       curtainEl,
       { clipPath: 'inset(100% 0% 0% 0%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.28, ease: 'power3.inOut' }
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.26, ease: 'expo.inOut' }
     )
       .add(() => {
         applySwap();
@@ -799,7 +697,7 @@
         clipPath: 'inset(0% 0% 100% 0%)',
         duration: 0.34,
         delay: 0.04,
-        ease: 'power3.out',
+        ease: 'expo.out',
         onStart: () => {
           animateWorkspaceEntrance(screenName);
         },
@@ -819,23 +717,23 @@
       const sheet = backdrop?.querySelector('.modal-sheet');
       if (!backdrop || !sheet) return;
 
-      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: 'power2.out' });
+      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' });
       if (isMobileViewport()) {
         gsap.fromTo(
           sheet,
           { yPercent: 100, opacity: 1 },
-          { yPercent: 0, duration: 0.34, ease: 'power3.out', clearProps: 'transform' }
+          { yPercent: 0, duration: 0.34, ease: 'expo.out', clearProps: 'transform' }
         );
       } else {
         gsap.fromTo(
           sheet,
-          { opacity: 0, y: 24, scale: 0.94 },
+          { opacity: 0, y: 20, scale: 0.97 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.34,
-            ease: 'back.out(1.4)',
+            duration: 0.32,
+            ease: 'expo.out',
             clearProps: 'transform',
           }
         );
@@ -852,11 +750,11 @@
 
       gsap.fromTo(
         items,
-        { opacity: 0, y: 10 },
+        { opacity: 0, y: 8 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.26,
+          duration: 0.25,
           stagger: 0.03,
           ease: 'power2.out',
           clearProps: 'transform,opacity',

@@ -7,12 +7,12 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2308090E'/%3E%3Cpath d='M4.5 3.5h4.2l2.8 2.8v6.2a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z' fill='%236366F1'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23141413'/%3E%3Cpath d='M4.5 3.5h4.2l2.8 2.8v6.2a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z' fill='%23F5F3EE'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/tokens.css" />
@@ -28,26 +28,20 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 </head>
 <body>
-  <!-- INTRO / PRELOADER COORDINADO -->
+  <!-- INTRO / PRELOADER EDITORIAL -->
   <div class="app-preloader" id="app-preloader" aria-hidden="true">
     <div class="preloader-grid-bg"></div>
     <div class="preloader-center">
       <svg class="preloader-mark" viewBox="0 0 96 96" fill="none">
-        <rect class="pre-stroke pre-frame" x="14" y="10" width="68" height="76" rx="10" stroke="url(#preGrad)" stroke-width="2" />
-        <path class="pre-stroke pre-fold" d="M58 10V28C58 30.2091 59.7909 32 62 32H82" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
-        <path class="pre-stroke pre-line-1" d="M28 42H62" stroke="#F4F5F8" stroke-width="2.2" stroke-linecap="round" />
-        <path class="pre-stroke pre-line-2" d="M28 54H68" stroke="#9CA3BC" stroke-width="2" stroke-linecap="round" />
-        <path class="pre-stroke pre-line-3" d="M28 66H52" stroke="#9CA3BC" stroke-width="2" stroke-linecap="round" />
-        <path class="pre-stroke pre-ink" d="M55 68C60 61 63 72 68 65C71 61 74 68 78 64" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-        <defs>
-          <linearGradient id="preGrad" x1="14" y1="10" x2="82" y2="86" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#6366F1" />
-            <stop offset="1" stop-color="#38BDF8" />
-          </linearGradient>
-        </defs>
+        <rect class="pre-stroke pre-frame" x="18" y="12" width="60" height="72" rx="6" stroke="#141413" stroke-width="1.8" />
+        <path class="pre-stroke pre-fold" d="M56 12V28C56 30.2091 57.7909 32 60 32H78" stroke="#141413" stroke-width="1.6" stroke-linecap="round" />
+        <path class="pre-stroke pre-line-1" d="M30 44H60" stroke="#141413" stroke-width="1.8" stroke-linecap="round" />
+        <path class="pre-stroke pre-line-2" d="M30 55H64" stroke="#5C5A54" stroke-width="1.6" stroke-linecap="round" />
+        <path class="pre-stroke pre-line-3" d="M30 66H48" stroke="#5C5A54" stroke-width="1.6" stroke-linecap="round" />
+        <path class="pre-stroke pre-ink" d="M52 69C57 62 60 72 65 65C68 62 71 67 74 64" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
       <div class="preloader-meta">
-        <span class="preloader-brand">DOCUMENTOS · STUDIO</span>
+        <span class="preloader-brand">Documentos</span>
         <span class="preloader-counter" id="preloader-counter">00</span>
       </div>
       <div class="preloader-bar-track">
@@ -56,115 +50,65 @@
     </div>
   </div>
 
-  <!-- ESCENARIO VECTORIAL AMBIENTAL SUTIL -->
+  <!-- RETÍCULA ARQUITECTÓNICA SUTIL EN PAPEL -->
   <div class="ambient-svg-stage" id="ambient-svg-stage" aria-hidden="true">
-    <svg class="ambient-blueprint-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-      <g class="ambient-parallax-a">
-        <line x1="120" y1="0" x2="120" y2="900" stroke="rgba(255,255,255,0.035)" stroke-dasharray="4 8" />
-        <line x1="1320" y1="0" x2="1320" y2="900" stroke="rgba(255,255,255,0.035)" stroke-dasharray="4 8" />
-        <circle cx="120" cy="180" r="3" fill="rgba(99,102,241,0.35)" />
-        <circle cx="1320" cy="640" r="3" fill="rgba(56,189,248,0.35)" />
-      </g>
-      <g class="ambient-parallax-b">
-        <path
-          class="ambient-spline-1"
-          d="M-60 690C190 540 390 790 680 610C960 440 1180 650 1510 470"
-          stroke="url(#ambGrad1)"
-          stroke-width="1.25"
-          stroke-opacity="0.45"
-        />
-        <path
-          class="ambient-spline-2"
-          d="M-40 240C240 340 520 140 820 260C1080 365 1290 190 1500 280"
-          stroke="url(#ambGrad2)"
-          stroke-width="1"
-          stroke-opacity="0.32"
-        />
-      </g>
-      <defs>
-        <linearGradient id="ambGrad1" x1="0" y1="600" x2="1440" y2="500" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#6366F1" stop-opacity="0" />
-          <stop offset="0.35" stop-color="#6366F1" />
-          <stop offset="0.7" stop-color="#38BDF8" />
-          <stop offset="1" stop-color="#38BDF8" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="ambGrad2" x1="0" y1="220" x2="1440" y2="260" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#38BDF8" stop-opacity="0" />
-          <stop offset="0.5" stop-color="#6366F1" />
-          <stop offset="1" stop-color="#F59E0B" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-    </svg>
-    <div class="ambient-orb ambient-orb-indigo"></div>
-    <div class="ambient-orb ambient-orb-cyan"></div>
+    <div class="paper-architectural-grid"></div>
   </div>
 
-  <!-- CORTINA DE TRANSICIÓN ENTRE PANTALLAS -->
+  <!-- CORTINA DE PAPEL PARA TRANSICIONES -->
   <div class="screen-curtain" id="screen-curtain" aria-hidden="true">
     <div class="curtain-inner">
-      <span class="curtain-badge" id="curtain-label">CARGANDO MÓDULO</span>
+      <span class="curtain-badge" id="curtain-label">Documentos</span>
     </div>
   </div>
 
-  <!-- PILA DE NOTIFICACIONES ANIMADAS -->
+  <!-- PILA DE NOTIFICACIONES -->
   <div class="motion-toast-stack" id="motion-toast-stack" aria-live="polite"></div>
 
-  <!-- PANTALLA INICIAL: KINETIC EDITORIAL STUDIO -->
+  <!-- PANTALLA INICIAL: EDITORIAL PAPEL Y TINTA -->
   <section class="launcher-screen" id="launcher-screen" aria-label="Selector de herramientas">
     <nav class="studio-nav" aria-label="Navegación principal">
       <div class="studio-nav-brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-name">DOCUMENTOS</span>
-        <span class="brand-chip">LOCAL ENGINE</span>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Documentos</span>
       </div>
       <div class="studio-nav-links">
         <a href="#tools-showcase" class="studio-nav-link">Herramientas</a>
-        <a href="#workflow-showcase" class="studio-nav-link">Flujo</a>
-        <a href="#specs-showcase" class="studio-nav-link">Arquitectura</a>
+        <a href="#workflow-showcase" class="studio-nav-link">Proceso</a>
+        <a href="#specs-showcase" class="studio-nav-link">Precisión</a>
       </div>
     </nav>
 
     <div class="launcher-inner">
       <header class="launcher-header">
-        <div class="hero-kicker hero-anim">
-          <span class="kicker-pulse" aria-hidden="true"></span>
-          <span>100 % LOCAL EN TU NAVEGADOR · ZERO SERVER UPLOAD</span>
-        </div>
-
         <h1 class="launcher-title kinetic-heading">
           <span class="kinetic-mask"><span class="kinetic-line">Precisión documental</span></span>
-          <span class="kinetic-mask"><span class="kinetic-line kinetic-line-accent">en tiempo real.</span></span>
+          <span class="kinetic-mask"><span class="kinetic-line"><em>en papel real.</em></span></span>
         </h1>
 
         <p class="launcher-subtitle hero-anim">
-          Rotula anexos judiciales, combina expedientes, edita texto vectorial con 17 familias tipográficas y folia páginas con caligrafía orgánica a bolígrafo sin subir un solo byte.
+          Rotula anexos, combina expedientes, edita texto vectorial con 17 familias tipográficas y folia páginas con caligrafía orgánica a bolígrafo.
         </p>
 
         <div class="hero-actions hero-anim">
-          <a href="#tools-showcase" class="hero-cta-primary magnetic glow-surface">
-            <span>Explorar herramientas</span>
+          <a href="#tools-showcase" class="hero-cta-primary">
+            <span>Elegir herramienta</span>
             <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5L12 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M8 3.5V12.5M8 12.5L4.5 9M8 12.5L11.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-          <div class="hero-stat-pill">
-            <span class="meta-mono">pdf-lib + fontkit + pdf.js</span>
-          </div>
+          <p class="hero-microcopy">Procesamiento 100% local en tu navegador</p>
         </div>
       </header>
 
       <section class="tools-section" id="tools-showcase" aria-label="Herramientas PDF">
         <div class="section-eyebrow">
-          <span class="meta-mono">01 / ESTUDIO DE PROCESAMIENTO</span>
-          <span class="eyebrow-hint">Haz clic o suelta archivos PDF / JPG / PNG directamente sobre cualquier tarjeta</span>
+          <span class="eyebrow-title">Herramientas</span>
+          <span class="eyebrow-hint">Haz clic o suelta archivos PDF, JPG o PNG sobre cualquier tarjeta</span>
         </div>
 
         <div class="polaroid-grid">
-          <button type="button" class="polaroid-card glow-surface magnetic" id="open-anexos-btn" data-accent="indigo">
-            <div class="card-index-bar">
-              <span class="meta-mono">01</span>
-              <span class="card-tag">ROTULADO</span>
-            </div>
+          <button type="button" class="polaroid-card" id="open-anexos-btn">
             <div class="polaroid-frame" aria-hidden="true">
               <div class="polaroid-sheet-back"></div>
               <div class="polaroid-sheet-front">
@@ -185,17 +129,13 @@
               </div>
               <span class="polaroid-arrow-circle" aria-hidden="true">
                 <svg class="icon-16 polaroid-chevron" viewBox="0 0 16 16" fill="none">
-                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
             </div>
           </button>
 
-          <button type="button" class="polaroid-card glow-surface magnetic" id="open-unir-btn" data-accent="cyan">
-            <div class="card-index-bar">
-              <span class="meta-mono">02</span>
-              <span class="card-tag">ENSAMBLAJE</span>
-            </div>
+          <button type="button" class="polaroid-card" id="open-unir-btn">
             <div class="polaroid-frame" aria-hidden="true">
               <div class="polaroid-merge-pair">
                 <div class="polaroid-mini-doc polaroid-mini-left">
@@ -219,17 +159,13 @@
               </div>
               <span class="polaroid-arrow-circle" aria-hidden="true">
                 <svg class="icon-16 polaroid-chevron" viewBox="0 0 16 16" fill="none">
-                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
             </div>
           </button>
 
-          <button type="button" class="polaroid-card glow-surface magnetic" id="open-editor-btn" data-accent="amber">
-            <div class="card-index-bar">
-              <span class="meta-mono">03</span>
-              <span class="card-tag">VECTORIAL</span>
-            </div>
+          <button type="button" class="polaroid-card" id="open-editor-btn">
             <div class="polaroid-frame" aria-hidden="true">
               <div class="polaroid-editor-sheet">
                 <div class="polaroid-editor-head">
@@ -242,7 +178,7 @@
                   <span class="p-line p-line-med"></span>
                 </div>
                 <svg class="polaroid-sign-svg" viewBox="0 0 92 22" fill="none">
-                  <path class="card-sign-path" d="M4 16C12 5 18 19 26 11C33 4 38 17 47 13C55 9 67 16 86 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path class="card-sign-path" d="M4 16C12 5 18 19 26 11C33 4 38 17 47 13C55 9 67 16 86 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
             </div>
@@ -254,17 +190,13 @@
               </div>
               <span class="polaroid-arrow-circle" aria-hidden="true">
                 <svg class="icon-16 polaroid-chevron" viewBox="0 0 16 16" fill="none">
-                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
             </div>
           </button>
 
-          <button type="button" class="polaroid-card glow-surface magnetic" id="open-foliar-btn" data-accent="emerald">
-            <div class="card-index-bar">
-              <span class="meta-mono">04</span>
-              <span class="card-tag">CALIGRAFÍA</span>
-            </div>
+          <button type="button" class="polaroid-card" id="open-foliar-btn">
             <div class="polaroid-frame" aria-hidden="true">
               <div class="polaroid-folio-sheet">
                 <div class="polaroid-lines polaroid-folio-lines">
@@ -278,7 +210,7 @@
                     <path
                       class="card-folio-path"
                       d="M21 5.5C17 4.2 10.5 4.8 8.5 8.5C7 11.4 10 13.8 14.5 13.2C20.5 12.6 23.5 17 20.5 21.2C17.6 25 10.5 25 7.5 22.5"
-                      stroke="#222a7a"
+                      stroke="#1D4ED8"
                       stroke-width="2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -286,7 +218,7 @@
                     <path
                       class="card-folio-path"
                       d="M44.5 5.2C40.5 4 33.8 4.8 32 8.8C30.8 11.5 34.2 13.4 39 12.8C44.8 12.2 47.4 17 44 21.4C41 25 34 24.8 31.2 22.2"
-                      stroke="#222a7a"
+                      stroke="#1D4ED8"
                       stroke-width="2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -303,25 +235,20 @@
               </div>
               <span class="polaroid-arrow-circle" aria-hidden="true">
                 <svg class="icon-16 polaroid-chevron" viewBox="0 0 16 16" fill="none">
-                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
             </div>
           </button>
 
           <a
-            class="polaroid-card polaroid-card-ext glow-surface magnetic"
+            class="polaroid-card polaroid-card-ext"
             id="savialex-ext-link"
             href="https://chromewebstore.google.com/detail/cejkppfnnpfpllpcjolcifajhafcjphm?utm_source=item-share-cb"
             target="_blank"
             rel="noopener noreferrer"
             title="Abrir SaviaLex - CEJ &amp; SINOE en Chrome Web Store"
-            data-accent="rose"
           >
-            <div class="card-index-bar">
-              <span class="meta-mono">EXT</span>
-              <span class="card-tag">CHROME</span>
-            </div>
             <div class="polaroid-frame" aria-hidden="true">
               <div class="polaroid-ext-sheet">
                 <div class="polaroid-ext-head">
@@ -351,7 +278,7 @@
               </div>
               <span class="polaroid-arrow-circle" aria-hidden="true">
                 <svg class="icon-16 polaroid-chevron polaroid-ext-arrow" viewBox="0 0 16 16" fill="none">
-                  <path d="M4.75 11.25L11.25 4.75M11.25 4.75H6.25M11.25 4.75V9.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4.75 11.25L11.25 4.75M11.25 4.75H6.25M11.25 4.75V9.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
             </div>
@@ -359,106 +286,97 @@
         </div>
       </section>
 
-      <!-- SECCIÓN DE FLUJO VINCULADA AL SCROLL (SCROLLTRIGGER) -->
+      <!-- SECCIÓN DE PROCESO VINCULADA AL SCROLL -->
       <section class="workflow-section" id="workflow-showcase" aria-label="Flujo de procesamiento">
         <div class="section-header-block">
-          <span class="meta-mono section-tag">02 / PIPELINE CINÉTICO</span>
           <h2 class="section-heading kinetic-heading">
-            <span class="kinetic-mask"><span class="kinetic-line">Flujo local de alto calibre</span></span>
+            <span class="kinetic-mask"><span class="kinetic-line">Flujo local de precisión</span></span>
           </h2>
           <p class="section-subcopy">
-            Cada documento se procesa íntegro en memoria mediante WebAssembly y Canvas de alta densidad sin salir de tu equipo.
+            Cada documento se procesa íntegro en la memoria de tu navegador sin enviar archivos a servidores externos.
           </p>
         </div>
 
         <div class="workflow-track-wrap">
-          <svg class="workflow-connector-svg" viewBox="0 0 1000 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path class="workflow-connector-base" d="M 80 40 C 260 10, 340 70, 500 40 C 660 10, 740 70, 920 40" stroke="rgba(255,255,255,0.08)" stroke-width="2" stroke-dasharray="6 6" />
-            <path class="workflow-connector-active" d="M 80 40 C 260 10, 340 70, 500 40 C 660 10, 740 70, 920 40" stroke="url(#wfGrad)" stroke-width="2.5" stroke-linecap="round" />
-            <defs>
-              <linearGradient id="wfGrad" x1="80" y1="40" x2="920" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#6366F1" />
-                <stop offset="0.5" stop-color="#38BDF8" />
-                <stop offset="1" stop-color="#10B981" />
-              </linearGradient>
-            </defs>
+          <svg class="workflow-connector-svg" viewBox="0 0 1000 60" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path class="workflow-connector-base" d="M 80 30 L 920 30" stroke="#E2DFD7" stroke-width="1.5" stroke-dasharray="5 5" />
+            <path class="workflow-connector-active" d="M 80 30 L 920 30" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" />
           </svg>
 
           <div class="workflow-steps">
-            <article class="workflow-step glow-surface">
-              <div class="step-num meta-mono">PASO 01</div>
+            <article class="workflow-step">
+              <div class="step-num">01</div>
               <h3 class="step-title">Ingesta multiformato</h3>
               <p class="step-desc">
-                Arrastra múltiples PDFs e imágenes JPG/PNG con normalización automática de orientación EXIF, CropBox y rotación interna.
+                Arrastra múltiples PDFs e imágenes JPG o PNG con normalización automática de orientación EXIF, CropBox y rotación interna.
               </p>
             </article>
 
-            <article class="workflow-step glow-surface">
-              <div class="step-num meta-mono">PASO 02</div>
-              <h3 class="step-title">Edición &amp; Caligrafía GPU</h3>
+            <article class="workflow-step">
+              <div class="step-num">02</div>
+              <h3 class="step-title">Edición y caligrafía</h3>
               <p class="step-desc">
-                Inspecciona el OperatorList vectorial, mapea fuentes internas a Unicode y genera trazos Catmull-Rom únicos por dígito.
+                Inspecciona el contenido vectorial, mapea fuentes internas a Unicode y genera trazos Catmull-Rom únicos por dígito.
               </p>
             </article>
 
-            <article class="workflow-step glow-surface">
-              <div class="step-num meta-mono">PASO 03</div>
+            <article class="workflow-step">
+              <div class="step-num">03</div>
               <h3 class="step-title">Exportación sin pérdida</h3>
               <p class="step-desc">
-                Compila binarios PDF listos para mesa de partes o impresoras de bandeja boca arriba, preservando tipografías y vectores.
+                Compila binarios PDF listos para mesa de partes o impresoras boca arriba, preservando tipografías y vectores originales.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- BENTO TÉCNICO VINCULADO AL SCROLL -->
+      <!-- BENTO EDITORIAL -->
       <section class="specs-section" id="specs-showcase" aria-label="Capacidades técnicas">
         <div class="section-header-block">
-          <span class="meta-mono section-tag">03 / MOTOR DE PRECISIÓN</span>
           <h2 class="section-heading kinetic-heading">
-            <span class="kinetic-mask"><span class="kinetic-line">Arquitectura desacoplada</span></span>
+            <span class="kinetic-mask"><span class="kinetic-line">Diseñado para documentos reales</span></span>
           </h2>
         </div>
 
         <div class="specs-bento">
-          <div class="bento-card bento-wide glow-surface">
-            <span class="bento-badge meta-mono">@pdf-lib/fontkit</span>
-            <h3 class="bento-title">17 Familias · 68 Variantes Locales</h3>
+          <div class="bento-card bento-wide">
+            <span class="bento-label">Tipografía Unicode</span>
+            <h3 class="bento-title">17 familias y 68 variantes locales</h3>
             <p class="bento-desc">
-              Mapeo automático de fuentes PDF internas (`Calibri`, `TimesNewRomanPSMT`, `Arial-BoldMT`) con carga diferida en Base64 WOFF y soporte completo para español (`á é í ó ú ñ ¿ ¡`).
+              Mapeo automático de fuentes internas de PDF (Calibri, Times New Roman, Arial) con carga diferida local y soporte completo para español.
             </p>
           </div>
 
-          <div class="bento-card glow-surface">
-            <span class="bento-badge meta-mono">CATMULL-ROM</span>
-            <h3 class="bento-title">Tinta Orgánica</h3>
+          <div class="bento-card">
+            <span class="bento-label">Caligrafía procedural</span>
+            <h3 class="bento-title">Tinta orgánica</h3>
             <p class="bento-desc">
-              Dígitos `0–9` con múltiples variantes estructurales, micro-grano y detección inteligente de espacio libre para no pisar sellos.
+              Dígitos 0–9 con variación estructural y detección de espacio libre para evitar pisar sellos o firmas.
             </p>
           </div>
 
-          <div class="bento-card glow-surface">
-            <span class="bento-badge meta-mono">PARIDAD 1:1</span>
-            <h3 class="bento-title">CropBox &amp; /Rotate</h3>
+          <div class="bento-card">
+            <span class="bento-label">Paridad geométrica</span>
+            <h3 class="bento-title">CropBox y rotación</h3>
             <p class="bento-desc">
-              Transformación matemática exacta `visualToPdfPoint` que garantiza coincidencia pixel-a-punto entre `<canvas>` y la exportación PDF.
+              Coincidencia exacta entre la vista previa en pantalla y las coordenadas reales del PDF exportado.
             </p>
           </div>
 
-          <div class="bento-card bento-wide glow-surface">
-            <span class="bento-badge meta-mono">PRIVACIDAD TOTAL</span>
-            <h3 class="bento-title">Cero servidores externos · 60 FPS GPU</h3>
+          <div class="bento-card bento-wide">
+            <span class="bento-label">Privacidad</span>
+            <h3 class="bento-title">Cero servidores externos</h3>
             <p class="bento-desc">
-              Motor lógico 100 % aislado de la capa GSAP/Lenis mediante eventos desacoplados: las animaciones jamás interfieren con la integridad del PDF.
+              Toda la lógica documental opera directamente en tu navegador, manteniendo tus expedientes bajo control total.
             </p>
           </div>
         </div>
       </section>
 
       <footer class="studio-footer">
-        <span class="meta-mono">DOCUMENTOS PDF STUDIO · PROCESAMIENTO 100 % LOCAL</span>
-        <span class="meta-mono">GSAP + SCROLLTRIGGER + LENIS · PDF-LIB + PDF.JS</span>
+        <span>Documentos · Estudio PDF local</span>
+        <span>Procesamiento íntegro en tu navegador</span>
       </footer>
     </div>
 
