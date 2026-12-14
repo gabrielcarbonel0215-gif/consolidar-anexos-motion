@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Documentos PDF Studio — Anexos, Unir, Editar y Foliar PDF</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2308090E'/%3E%3Cpath d='M4.5 3.5h4.2l2.8 2.8v6.2a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z' fill='%236366F1'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/launcher.css" />
+  <link rel="stylesheet" href="css/workspaces.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+</head>
+<body>
+  <!-- INTRO / PRELOADER COORDINADO -->
+  <div class="app-preloader" id="app-preloader" aria-hidden="true">
+    <div class="preloader-grid-bg"></div>
+    <div class="preloader-center">
+      <svg class="preloader-mark" viewBox="0 0 96 96" fill="none">
+        <rect class="pre-stroke pre-frame" x="14" y="10" width="68" height="76" rx="10" stroke="url(#preGrad)" stroke-width="2" />
+        <path class="pre-stroke pre-fold" d="M58 10V28C58 30.2091 59.7909 32 62 32H82" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+        <path class="pre-stroke pre-line-1" d="M28 42H62" stroke="#F4F5F8" stroke-width="2.2" stroke-linecap="round" />
+        <path class="pre-stroke pre-line-2" d="M28 54H68" stroke="#9CA3BC" stroke-width="2" stroke-linecap="round" />
+        <path class="pre-stroke pre-line-3" d="M28 66H52" stroke="#9CA3BC" stroke-width="2" stroke-linecap="round" />
+        <path class="pre-stroke pre-ink" d="M55 68C60 61 63 72 68 65C71 61 74 68 78 64" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <defs>
+          <linearGradient id="preGrad" x1="14" y1="10" x2="82" y2="86" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6366F1" />
+            <stop offset="1" stop-color="#38BDF8" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="preloader-meta">
+        <span class="preloader-brand">DOCUMENTOS · STUDIO</span>
+        <span class="preloader-counter" id="preloader-counter">00</span>
+      </div>
+      <div class="preloader-bar-track">
+        <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESCENARIO VECTORIAL AMBIENTAL SUTIL -->
+  <div class="ambient-svg-stage" id="ambient-svg-stage" aria-hidden="true">
+    <svg class="ambient-blueprint-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g class="ambient-parallax-a">
+        <line x1="120" y1="0" x2="120" y2="900" stroke="rgba(255,255,255,0.035)" stroke-dasharray="4 8" />
+        <line x1="1320" y1="0" x2="1320" y2="900" stroke="rgba(255,255,255,0.035)" stroke-dasharray="4 8" />
+        <circle cx="120" cy="180" r="3" fill="rgba(99,102,241,0.35)" />
+        <circle cx="1320" cy="640" r="3" fill="rgba(56,189,248,0.35)" />
+      </g>
+      <g class="ambient-parallax-b">
+        <path
+          class="ambient-spline-1"
+          d="M-60 690C190 540 390 790 680 610C960 440 1180 650 1510 470"
+          stroke="url(#ambGrad1)"
+          stroke-width="1.25"
+          stroke-opacity="0.45"
+        />
+        <path
+          class="ambient-spline-2"
+          d="M-40 240C240 340 520 140 820 260C1080 365 1290 190 1500 280"
+          stroke="url(#ambGrad2)"
+          stroke-width="1"
+          stroke-opacity="0.32"
+        />
+      </g>
+      <defs>
+        <linearGradient id="ambGrad1" x1="0" y1="600" x2="1440" y2="500" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#6366F1" stop-opacity="0" />
+          <stop offset="0.35" stop-color="#6366F1" />
+          <stop offset="0.7" stop-color="#38BDF8" />
+          <stop offset="1" stop-color="#38BDF8" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="ambGrad2" x1="0" y1="220" x2="1440" y2="260" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#38BDF8" stop-opacity="0" />
+          <stop offset="0.5" stop-color="#6366F1" />
+          <stop offset="1" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="ambient-orb ambient-orb-indigo"></div>
+    <div class="ambient-orb ambient-orb-cyan"></div>
+  </div>
+
+  <!-- CORTINA DE TRANSICIÓN ENTRE PANTALLAS -->
+  <div class="screen-curtain" id="screen-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-badge" id="curtain-label">CARGANDO MÓDULO</span>
+    </div>
+  </div>
+
+  <!-- PILA DE NOTIFICACIONES ANIMADAS -->
+  <div class="motion-toast-stack" id="motion-toast-stack" aria-live="polite"></div>
+
+  <!-- PANTALLA INICIAL: KINETIC EDITORIAL STUDIO -->
+  <section class="launcher-screen" id="launcher-screen" aria-label="Selector de herramientas">
+    <nav class="studio-nav" aria-label="Navegación principal">
+      <div class="studio-nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">DOCUMENTOS</span>
+        <span class="brand-chip">LOCAL ENGINE</span>
+      </div>
+      <div class="studio-nav-links">
+        <a href="#tools-showcase" class="studio-nav-link">Herramientas</a>
+        <a href="#workflow-showcase" class="studio-nav-link">Flujo</a>
+        <a href="#specs-showcase" class="studio-nav-link">Arquitectura</a>
+      </div>
+    </nav>
+
+    <div class="launcher-inner">
+      <header class="launcher-header">
+        <div class="hero-kicker hero-anim">
+          <span class="kicker-pulse" aria-hidden="true"></span>
+          <span>100 % LOCAL EN TU NAVEGADOR · ZERO SERVER UPLOAD</span>
+        </div>
+
+        <h1 class="launcher-title kinetic-heading">
+          <span class="kinetic-mask"><span class="kinetic-line">Precisión documental</span></span>
+          <span class="kinetic-mask"><span class="kinetic-line kinetic-line-accent">en tiempo real.</span></span>
+        </h1>
+
+        <p class="launcher-subtitle hero-anim">
+          Rotula anexos judiciales, combina expedientes, edita texto vectorial con 17 familias tipográficas y folia páginas con caligrafía orgánica a bolígrafo sin subir un solo byte.
+        </p>
+
+        <div class="hero-actions hero-anim">
+          <a href="#tools-showcase" class="hero-cta-primary magnetic glow-surface">
+            <span>Explorar herramientas</span>
+            <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5L12 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <div class="hero-stat-pill">
+            <span class="meta-mono">pdf-lib + fontkit + pdf.js</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="tools-section" id="tools-showcase" aria-label="Herramientas PDF">
+        <div class="section-eyebrow">
+          <span class="meta-mono">01 / ESTUDIO DE PROCESAMIENTO</span>
+          <span class="eyebrow-hint">Haz clic o suelta archivos PDF / JPG / PNG directamente sobre cualquier tarjeta</span>
+        </div>
+
+        <div class="polaroid-grid">
+          <button type="button" class="polaroid-card glow-surface magnetic" id="open-anexos-btn" data-accent="indigo">
+            <div class="card-index-bar">
+              <span class="meta-mono">01</span>
+              <span class="card-tag">ROTULADO</span>
+            </div>
+            <div class="polaroid-frame" aria-hidden="true">
+              <div class="polaroid-sheet-back"></div>
+              <div class="polaroid-sheet-front">
+                <span class="polaroid-stamp">Anexo 1.A</span>
+                <div class="polaroid-lines">
+                  <span class="p-line p-line-short"></span>
+                  <span class="p-line"></span>
+                  <span class="p-line"></span>
+                  <span class="p-line p-line-med"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="polaroid-caption">
+              <div class="polaroid-caption-text">
+                <span class="polaroid-title">Anexos PDF</span>
+                <span class="polaroid-desc">Rotular primera página y consolidar con índice</span>
+              </div>
+              <span class="polaroid-arrow-circle" aria-hidden="true">
+                <svg class="icon-16 polaroid-chevron" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="polaroid-card glow-surface magnetic" id="open-unir-btn" data-accent="cyan">
+            <div class="card-index-bar">
+              <span class="meta-mono">02</span>
+              <span class="card-tag">ENSAMBLAJE</span>
+            </div>
+            <div class="polaroid-frame" aria-hidden="true">
+              <div class="polaroid-merge-pair">
+                <div class="polaroid-mini-doc polaroid-mini-left">
+                  <span class="p-line p-line-short"></span>
+                  <span class="p-line"></span>
+                  <span class="p-line p-line-med"></span>
+                </div>
+                <div class="polaroid-merge-plus">+</div>
+                <div class="polaroid-mini-doc polaroid-mini-right">
+                  <span class="p-line p-line-short"></span>
+                  <span class="p-line"></span>
+                  <span class="p-line p-line-med"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="polaroid-caption">
+              <div class="polaroid-caption-text">
+                <span class="polaroid-title">Unir PDF</span>
+                <span class="polaroid-desc">Combinar, rotar 90°, uniformar A4 y elegir rangos</span>
+              </div>
+              <span class="polaroid-arrow-circle" aria-hidden="true">
+                <svg class="icon-16 polaroid-chevron" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="polaroid-card glow-surface magnetic" id="open-editor-btn" data-accent="amber">
+            <div class="card-index-bar">
+              <span class="meta-mono">03</span>
+              <span class="card-tag">VECTORIAL</span>
+            </div>
+            <div class="polaroid-frame" aria-hidden="true">
+              <div class="polaroid-editor-sheet">
+                <div class="polaroid-editor-head">
+                  <span class="p-line p-line-short"></span>
+                  <span class="polaroid-editor-badge">T</span>
+                </div>
+                <div class="polaroid-editor-body">
+                  <span class="p-line polaroid-highlight-line"></span>
+                  <span class="p-line"></span>
+                  <span class="p-line p-line-med"></span>
+                </div>
+                <svg class="polaroid-sign-svg" viewBox="0 0 92 22" fill="none">
+                  <path class="card-sign-path" d="M4 16C12 5 18 19 26 11C33 4 38 17 47 13C55 9 67 16 86 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="polaroid-caption">
+              <div class="polaroid-caption-text">
+                <span class="polaroid-title">Editar PDF</span>
+                <span class="polaroid-desc">Texto Unicode, firmas, sellos, blanquear y enlaces</span>
+              </div>
+              <span class="polaroid-arrow-circle" aria-hidden="true">
+                <svg class="icon-16 polaroid-chevron" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="polaroid-card glow-surface magnetic" id="open-foliar-btn" data-accent="emerald">
+            <div class="card-index-bar">
+              <span class="meta-mono">04</span>
+              <span class="card-tag">CALIGRAFÍA</span>
+            </div>
+            <div class="polaroid-frame" aria-hidden="true">
+              <div class="polaroid-folio-sheet">
+                <div class="polaroid-lines polaroid-folio-lines">
+                  <span class="p-line p-line-short"></span>
+                  <span class="p-line"></span>
+                  <span class="p-line"></span>
+                  <span class="p-line p-line-med"></span>
+                </div>
+                <div class="polaroid-folio-ink">
+                  <svg viewBox="0 0 54 28" fill="none" aria-hidden="true">
+                    <path
+                      class="card-folio-path"
+                      d="M21 5.5C17 4.2 10.5 4.8 8.5 8.5C7 11.4 10 13.8 14.5 13.2C20.5 12.6 23.5 17 20.5 21.2C17.6 25 10.5 25 7.5 22.5"
+                      stroke="#222a7a"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      class="card-folio-path"
+                      d="M44.5 5.2C40.5 4 33.8 4.8 32 8.8C30.8 11.5 34.2 13.4 39 12.8C44.8 12.2 47.4 17 44 21.4C41 25 34 24.8 31.2 22.2"
+                      stroke="#222a7a"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="polaroid-caption">
+              <div class="polaroid-caption-text">
+                <span class="polaroid-title">Foliar PDF</span>
+                <span class="polaroid-desc">Foliación orgánica a bolígrafo e impresión inversa</span>
+              </div>
+              <span class="polaroid-arrow-circle" aria-hidden="true">
+                <svg class="icon-16 polaroid-chevron" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <a
+            class="polaroid-card polaroid-card-ext glow-surface magnetic"
+            id="savialex-ext-link"
+            href="https://chromewebstore.google.com/detail/cejkppfnnpfpllpcjolcifajhafcjphm?utm_source=item-share-cb"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Abrir SaviaLex - CEJ &amp; SINOE en Chrome Web Store"
+            data-accent="rose"
+          >
+            <div class="card-index-bar">
+              <span class="meta-mono">EXT</span>
+              <span class="card-tag">CHROME</span>
+            </div>
+            <div class="polaroid-frame" aria-hidden="true">
+              <div class="polaroid-ext-sheet">
+                <div class="polaroid-ext-head">
+                  <span class="polaroid-ext-tag">CEJ · SINOE</span>
+                  <span class="polaroid-ext-badge" aria-hidden="true">↗</span>
+                </div>
+                <div class="polaroid-ext-emblem">
+                  <img
+                    class="launcher-ext-icon"
+                    src="data:image/png;base64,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"
+                    width="54"
+                    height="54"
+                    alt=""
+                  />
+                </div>
+                <div class="polaroid-lines polaroid-ext-lines">
+                  <span class="p-line p-line-short"></span>
+                  <span class="p-line p-line-med"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="polaroid-caption">
+              <div class="polaroid-caption-text">
+                <span class="polaroid-title">SaviaLex</span>
+                <span class="polaroid-desc">Extensión Chrome · CEJ &amp; SINOE</span>
+              </div>
+              <span class="polaroid-arrow-circle" aria-hidden="true">
+                <svg class="icon-16 polaroid-chevron polaroid-ext-arrow" viewBox="0 0 16 16" fill="none">
+                  <path d="M4.75 11.25L11.25 4.75M11.25 4.75H6.25M11.25 4.75V9.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECCIÓN DE FLUJO VINCULADA AL SCROLL (SCROLLTRIGGER) -->
+      <section class="workflow-section" id="workflow-showcase" aria-label="Flujo de procesamiento">
+        <div class="section-header-block">
+          <span class="meta-mono section-tag">02 / PIPELINE CINÉTICO</span>
+          <h2 class="section-heading kinetic-heading">
+            <span class="kinetic-mask"><span class="kinetic-line">Flujo local de alto calibre</span></span>
+          </h2>
+          <p class="section-subcopy">
+            Cada documento se procesa íntegro en memoria mediante WebAssembly y Canvas de alta densidad sin salir de tu equipo.
+          </p>
+        </div>
+
+        <div class="workflow-track-wrap">
+          <svg class="workflow-connector-svg" viewBox="0 0 1000 80" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path class="workflow-connector-base" d="M 80 40 C 260 10, 340 70, 500 40 C 660 10, 740 70, 920 40" stroke="rgba(255,255,255,0.08)" stroke-width="2" stroke-dasharray="6 6" />
+            <path class="workflow-connector-active" d="M 80 40 C 260 10, 340 70, 500 40 C 660 10, 740 70, 920 40" stroke="url(#wfGrad)" stroke-width="2.5" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="wfGrad" x1="80" y1="40" x2="920" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1" />
+                <stop offset="0.5" stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="workflow-steps">
+            <article class="workflow-step glow-surface">
+              <div class="step-num meta-mono">PASO 01</div>
+              <h3 class="step-title">Ingesta multiformato</h3>
+              <p class="step-desc">
+                Arrastra múltiples PDFs e imágenes JPG/PNG con normalización automática de orientación EXIF, CropBox y rotación interna.
+              </p>
+            </article>
+
+            <article class="workflow-step glow-surface">
+              <div class="step-num meta-mono">PASO 02</div>
+              <h3 class="step-title">Edición &amp; Caligrafía GPU</h3>
+              <p class="step-desc">
+                Inspecciona el OperatorList vectorial, mapea fuentes internas a Unicode y genera trazos Catmull-Rom únicos por dígito.
+              </p>
+            </article>
+
+            <article class="workflow-step glow-surface">
+              <div class="step-num meta-mono">PASO 03</div>
+              <h3 class="step-title">Exportación sin pérdida</h3>
+              <p class="step-desc">
+                Compila binarios PDF listos para mesa de partes o impresoras de bandeja boca arriba, preservando tipografías y vectores.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENTO TÉCNICO VINCULADO AL SCROLL -->
+      <section class="specs-section" id="specs-showcase" aria-label="Capacidades técnicas">
+        <div class="section-header-block">
+          <span class="meta-mono section-tag">03 / MOTOR DE PRECISIÓN</span>
+          <h2 class="section-heading kinetic-heading">
+            <span class="kinetic-mask"><span class="kinetic-line">Arquitectura desacoplada</span></span>
+          </h2>
+        </div>
+
+        <div class="specs-bento">
+          <div class="bento-card bento-wide glow-surface">
+            <span class="bento-badge meta-mono">@pdf-lib/fontkit</span>
+            <h3 class="bento-title">17 Familias · 68 Variantes Locales</h3>
+            <p class="bento-desc">
+              Mapeo automático de fuentes PDF internas (`Calibri`, `TimesNewRomanPSMT`, `Arial-BoldMT`) con carga diferida en Base64 WOFF y soporte completo para español (`á é í ó ú ñ ¿ ¡`).
+            </p>
+          </div>
+
+          <div class="bento-card glow-surface">
+            <span class="bento-badge meta-mono">CATMULL-ROM</span>
+            <h3 class="bento-title">Tinta Orgánica</h3>
+            <p class="bento-desc">
+              Dígitos `0–9` con múltiples variantes estructurales, micro-grano y detección inteligente de espacio libre para no pisar sellos.
+            </p>
+          </div>
+
+          <div class="bento-card glow-surface">
+            <span class="bento-badge meta-mono">PARIDAD 1:1</span>
+            <h3 class="bento-title">CropBox &amp; /Rotate</h3>
+            <p class="bento-desc">
+              Transformación matemática exacta `visualToPdfPoint` que garantiza coincidencia pixel-a-punto entre `<canvas>` y la exportación PDF.
+            </p>
+          </div>
+
+          <div class="bento-card bento-wide glow-surface">
+            <span class="bento-badge meta-mono">PRIVACIDAD TOTAL</span>
+            <h3 class="bento-title">Cero servidores externos · 60 FPS GPU</h3>
+            <p class="bento-desc">
+              Motor lógico 100 % aislado de la capa GSAP/Lenis mediante eventos desacoplados: las animaciones jamás interfieren con la integridad del PDF.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="studio-footer">
+        <span class="meta-mono">DOCUMENTOS PDF STUDIO · PROCESAMIENTO 100 % LOCAL</span>
+        <span class="meta-mono">GSAP + SCROLLTRIGGER + LENIS · PDF-LIB + PDF.JS</span>
+      </footer>
+    </div>
+
+    <!-- DOCK TÁCTIL INFERIOR EN MÓVIL (ZONA DEL PULGAR) -->
+    <nav class="mobile-bottom-dock" id="mobile-launcher-dock" aria-label="Acceso rápido móvil">
+      <button type="button" class="mobile-dock-btn" data-launch-tool="anexos">
+        <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="3" y="2.5" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.4" />
+          <path d="M5.5 6H10.5M5.5 8.5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span>Anexos</span>
+      </button>
+      <button type="button" class="mobile-dock-btn" data-launch-tool="unir">
+        <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2.2" y="3" width="5.5" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+          <rect x="8.3" y="3" width="5.5" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+        <span>Unir</span>
+      </button>
+      <button type="button" class="mobile-dock-btn" data-launch-tool="editor">
+        <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M11.5 2.5L13.5 4.5L5.5 12.5H3.5V10.5L11.5 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+        </svg>
+        <span>Editar</span>
+      </button>
+      <button type="button" class="mobile-dock-btn" data-launch-tool="foliar">
+        <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 12C5 6 7 13 9.5 8C11 5 12.5 11 13.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Foliar</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ESPACIO DE TRABAJO 1: ANEXOS PDF -->
+  <div class="workspace" id="workspace" hidden>
+    <aside class="panel-left" aria-label="Archivos y configuración del rótulo">
+      <div class="panel-header">
+        <div class="panel-header-row">
+          <button type="button" class="back-btn magnetic" id="back-to-home-btn" title="Volver al inicio">
+            <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M8.75 3L4.75 7L8.75 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Inicio</span>
+          </button>
+        </div>
+        <h2 class="panel-title">Rotulador de Anexos</h2>
+        <p class="panel-subtitle">Procesamiento 100 % local en tu navegador</p>
+      </div>
+
+      <div class="left-body">
+        <label class="dropzone glow-surface" id="dropzone" for="file-input">
+          <input
+            id="file-input"
+            type="file"
+            accept=".pdf,application/pdf,.jpg,.jpeg,.png,image/jpeg,image/png"
+            multiple
+            hidden
+          />
+          <svg class="icon-18 dropzone-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 13V3.5M10 3.5L6.25 7.25M10 3.5L13.75 7.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3.5 13V15.25C3.5 16.0784 4.17157 16.75 5 16.75H15C15.8284 16.75 16.5 16.0784 16.5 15.25V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="dropzone-text">Arrastra PDFs o imágenes aquí</span>
+          <span class="dropzone-action">Seleccionar archivos</span>
+        </label>
+
+        <div class="status-banner" id="error-banner" role="alert" hidden>
+          <span id="error-text"></span>
+          <button type="button" class="icon-btn" id="dismiss-error-btn" aria-label="Cerrar aviso">
+            <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="section-bar">
+          <span class="section-label">Anexos (<span id="annex-count">0</span>)</span>
+          <button
+            type="button"
+            class="text-btn"
+            id="clear-all-btn"
+            hidden
+          >
+            Vaciar
+          </button>
+        </div>
+
+        <ul class="annex-list" id="annex-list" aria-label="Lista de anexos">
+          <li class="list-empty" id="list-empty">
+            Sin documentos cargados todavía.
+          </li>
+        </ul>
+      </div>
+
+      <section class="label-settings" aria-label="Configuración del rótulo">
+        <div class="settings-header">
+          <span class="section-label">Rótulo en pág. 1</span>
+          <span class="meta-mono" id="active-page-dims">—</span>
+        </div>
+
+        <div class="field-grid-prefix">
+          <div class="field">
+            <label for="prefix-input">Prefijo</label>
+            <input
+              id="prefix-input"
+              class="input input-mono"
+              type="text"
+              value="Anexo 1."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div class="field">
+            <span>Secuencia</span>
+            <div class="segmented" role="group" aria-label="Tipo de secuencia">
+              <button type="button" class="seg-btn is-active" data-seq="alpha">A, B, C</button>
+              <button type="button" class="seg-btn" data-seq="numeric">1, 2, 3</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>Esquina</span>
+          <div class="corner-grid" role="group" aria-label="Esquina del rótulo">
+            <button type="button" class="corner-btn" data-zone="top-left">Sup. izq.</button>
+            <button type="button" class="corner-btn is-active" data-zone="top-right">Sup. der.</button>
+            <button type="button" class="corner-btn" data-zone="bottom-left">Inf. izq.</button>
+            <button type="button" class="corner-btn" data-zone="bottom-right">Inf. der.</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row-between">
+            <span>Margen y posición</span>
+            <button type="button" class="text-btn" id="reset-margin-btn" title="Restablecer margen a 28 pt">
+              Restablecer
+            </button>
+          </div>
+          <div class="dpad-grid" role="group" aria-label="Ajustar margen con botones">
+            <span aria-hidden="true"></span>
+            <button type="button" class="dpad-btn" data-dir="up" title="Mover arriba">
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 11V3M7 3L3.5 6.5M7 3L10.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Arriba</span>
+            </button>
+            <span aria-hidden="true"></span>
+
+            <button type="button" class="dpad-btn" data-dir="left" title="Mover a la izquierda">
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M11 7H3M3 7L6.5 3.5M3 7L6.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Izquierda</span>
+            </button>
+            <div class="dpad-readout" id="margin-readout" title="Distancia al borde (X · Y)">28 · 28</div>
+            <button type="button" class="dpad-btn" data-dir="right" title="Mover a la derecha">
+              <span>Derecha</span>
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <span aria-hidden="true"></span>
+            <button type="button" class="dpad-btn" data-dir="down" title="Mover abajo">
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 3V11M7 11L3.5 7.5M7 11L10.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Abajo</span>
+            </button>
+            <span aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="appearance-row">
+          <div class="stepper" role="group" aria-label="Tamaño de letra">
+            <button type="button" class="stepper-btn" id="font-minus-btn" aria-label="Reducir tamaño">−</button>
+            <span class="stepper-val" id="font-size-readout">11 pt</span>
+            <button type="button" class="stepper-btn" id="font-plus-btn" aria-label="Aumentar tamaño">+</button>
+          </div>
+
+          <label class="color-dot-wrap" for="color-input" title="Color del rótulo">
+            <input id="color-input" type="color" value="#1C1C1E" />
+            <span class="color-swatch" id="color-swatch"></span>
+            <span class="color-label">Color</span>
+          </label>
+        </div>
+
+        <label class="switch-row" for="bg-enabled-input">
+          <span class="switch-text">Fondo blanco con borde fino</span>
+          <span class="ios-switch">
+            <input id="bg-enabled-input" type="checkbox" checked />
+            <span class="ios-switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+    </aside>
+
+    <main class="panel-center" aria-label="Vista previa del documento">
+      <div class="preview-toolbar">
+        <div class="toolbar-doc-info">
+          <span class="toolbar-filename" id="preview-filename">Ningún archivo seleccionado</span>
+          <span class="toolbar-page-meta" id="preview-page-meta" hidden></span>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="toolbar-group">
+            <button
+              type="button"
+              class="toolbar-btn"
+              id="prev-annex-btn"
+              title="Anexo anterior"
+              disabled
+            >
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M8.75 3L4.75 7L8.75 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Ant.</span>
+            </button>
+            <span class="toolbar-counter" id="annex-position-label">0 / 0</span>
+            <button
+              type="button"
+              class="toolbar-btn"
+              id="next-annex-btn"
+              title="Siguiente anexo"
+              disabled
+            >
+              <span>Sig.</span>
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M5.25 3L9.25 7L5.25 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="toolbar-group">
+            <button
+              type="button"
+              class="toolbar-icon-btn"
+              id="prev-page-btn"
+              title="Página anterior"
+              aria-label="Página anterior"
+              disabled
+            >
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M8.5 3.5L5 7L8.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span class="toolbar-counter" id="page-position-label">Pág. —</span>
+            <button
+              type="button"
+              class="toolbar-icon-btn"
+              id="next-page-btn"
+              title="Página siguiente"
+              aria-label="Página siguiente"
+              disabled
+            >
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M5.5 3.5L9 7L5.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="toolbar-group">
+            <button
+              type="button"
+              class="toolbar-icon-btn"
+              id="zoom-out-btn"
+              title="Alejar"
+              aria-label="Alejar"
+              disabled
+            >
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3.25 7H10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="toolbar-btn toolbar-zoom-reset"
+              id="zoom-fit-btn"
+              title="Ajustar al lienzo"
+              disabled
+            >
+              Ajustar
+            </button>
+            <button
+              type="button"
+              class="toolbar-icon-btn"
+              id="zoom-in-btn"
+              title="Acercar"
+              aria-label="Acercar"
+              disabled
+            >
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 3.25V10.75M3.25 7H10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-label-status">
+          <span class="toolbar-label-caption">Rótulo:</span>
+          <span class="toolbar-label-value" id="preview-active-label">—</span>
+        </div>
+      </div>
+
+      <div class="preview-canvas-area" id="preview-canvas-area">
+        <div class="preview-empty-state" id="preview-empty-state">
+          <p class="empty-title">Carga archivos PDF o imágenes para iniciar</p>
+          <p class="empty-subtitle">
+            La primera página de cada anexo se mostrará aquí con el rótulo aplicado en su posición exacta de exportación.
+          </p>
+          <button type="button" class="btn-secondary empty-upload-btn magnetic" id="empty-upload-btn">
+            Seleccionar archivos PDF o imágenes
+          </button>
+        </div>
+
+        <div class="preview-page-frame" id="preview-page-frame" hidden>
+          <canvas id="preview-canvas"></canvas>
+        </div>
+      </div>
+    </main>
+
+    <aside class="panel-right" aria-label="Índice y exportación del consolidado">
+      <div class="right-top">
+        <div class="right-header">
+          <h2 class="panel-title">Índice del consolidado</h2>
+          <p class="panel-subtitle" id="index-summary">0 anexos · 0 páginas totales</p>
+        </div>
+
+        <div class="index-table-wrap">
+          <table class="index-table">
+            <thead>
+              <tr>
+                <th scope="col">Rótulo</th>
+                <th scope="col">Documento</th>
+                <th scope="col" class="col-pages">Páginas</th>
+              </tr>
+            </thead>
+            <tbody id="index-tbody">
+              <tr class="index-empty-row">
+                <td colspan="3">Agrega anexos para calcular los rangos de páginas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="right-footer">
+        <div class="field">
+          <label for="output-filename-input">Nombre del archivo final</label>
+          <input
+            id="output-filename-input"
+            class="input input-mono"
+            type="text"
+            value="Anexos_Consolidado.pdf"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="btn-secondary magnetic"
+          id="copy-index-btn"
+          disabled
+        >
+          Copiar índice
+        </button>
+
+        <button
+          type="button"
+          class="btn-primary magnetic glow-surface"
+          id="download-btn"
+          disabled
+        >
+          Descargar consolidado
+        </button>
+
+        <p class="footer-note">
+          Conserva tamaño, rotación y contenido original.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ESPACIO DE TRABAJO 2: UNIR PDF -->
+  <div class="merge-workspace" id="merge-workspace" hidden>
+    <section class="merge-main" aria-label="Archivos para unir">
+      <header class="merge-topbar">
+        <div class="merge-topbar-left">
+          <button type="button" class="back-btn magnetic" id="merge-back-btn" title="Volver al inicio">
+            <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M8.75 3L4.75 7L8.75 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Inicio</span>
+          </button>
+          <span class="toolbar-sep" aria-hidden="true"></span>
+          <h2 class="merge-title">Unir PDF</h2>
+          <span class="meta-mono" id="merge-top-count">0 archivos</span>
+        </div>
+
+        <div class="merge-topbar-actions">
+          <input
+            id="merge-file-input"
+            type="file"
+            accept=".pdf,application/pdf,.jpg,.jpeg,.png,image/jpeg,image/png"
+            multiple
+            hidden
+          />
+          <button type="button" class="toolbar-btn merge-action-btn" id="merge-add-btn">
+            <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 2.75V11.25M2.75 7H11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span>Agregar</span>
+          </button>
+          <button type="button" class="toolbar-btn merge-action-btn" id="merge-sort-btn" disabled title="Ordenar alfabéticamente">
+            <span id="merge-sort-label">A → Z</span>
+          </button>
+          <button type="button" class="toolbar-btn merge-action-btn" id="merge-reverse-btn" disabled title="Invertir orden actual">
+            <span>Invertir</span>
+          </button>
+          <button type="button" class="text-btn" id="merge-clear-btn" hidden>
+            Vaciar
+          </button>
+        </div>
+      </header>
+
+      <div class="status-banner merge-error-banner" id="merge-error-banner" role="alert" hidden>
+        <span id="merge-error-text"></span>
+        <button type="button" class="icon-btn" id="merge-dismiss-error-btn" aria-label="Cerrar aviso">
+          <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="merge-stage" id="merge-stage">
+        <div class="merge-empty" id="merge-empty">
+          <h3 class="merge-empty-title">Unir archivos PDF</h3>
+          <p class="merge-empty-subtitle">
+            Combina varios PDFs o imágenes en el orden que prefieras, gira páginas, selecciona rangos y descarga al instante sin subir nada a servidores.
+          </p>
+          <button type="button" class="btn-primary merge-empty-cta magnetic glow-surface" id="merge-empty-upload-btn">
+            Seleccionar archivos PDF o imágenes
+          </button>
+          <p class="merge-empty-hint">o arrastra y suelta tus archivos aquí</p>
+        </div>
+
+        <div class="merge-grid" id="merge-grid" hidden aria-label="Documentos en cuadrícula"></div>
+      </div>
+    </section>
+
+    <aside class="merge-sidebar" aria-label="Resumen y opciones de unión">
+      <div class="right-top">
+        <div class="right-header">
+          <h2 class="panel-title">Resumen de unión</h2>
+          <p class="panel-subtitle" id="merge-summary">0 archivos · 0 páginas finales</p>
+        </div>
+
+        <div class="merge-order-wrap">
+          <ul class="merge-summary-list" id="merge-summary-list">
+            <li class="merge-summary-empty">Agrega archivos para previsualizar el orden y total de páginas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="right-footer">
+        <div class="merge-options-block">
+          <label class="switch-row switch-row-compact" for="merge-a4-input">
+            <span class="switch-text">Uniformar páginas a A4</span>
+            <span class="ios-switch">
+              <input id="merge-a4-input" type="checkbox" />
+              <span class="ios-switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <label class="switch-row switch-row-compact" for="merge-pagenums-input">
+            <span class="switch-text">Numerar páginas al pie</span>
+            <span class="ios-switch">
+              <input id="merge-pagenums-input" type="checkbox" />
+              <span class="ios-switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="merge-output-filename">Nombre del archivo unido</label>
+          <input
+            id="merge-output-filename"
+            class="input input-mono"
+            type="text"
+            value="Documento_Unido.pdf"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <button type="button" class="btn-primary magnetic glow-surface" id="merge-download-btn" disabled>
+          Unir PDF
+        </button>
+
+        <p class="footer-note" id="merge-footer-note">
+          Arrastra las tarjetas para reordenar o haz clic en "Páginas" para extraer un rango.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL MULTIPÁGINA PARA INSPECCIONAR, ROTAR Y ELEGIR PÁGINAS -->
+  <div class="modal-backdrop" id="merge-modal" hidden role="dialog" aria-modal="true" aria-labelledby="merge-modal-title">
+    <div class="modal-sheet">
+      <div class="sheet-grabber" aria-hidden="true"><span></span></div>
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <h3 class="modal-title" id="merge-modal-title">Documento.pdf</h3>
+          <span class="meta-mono" id="merge-modal-meta">0 páginas</span>
+        </div>
+
+        <div class="modal-header-actions">
+          <button type="button" class="toolbar-btn merge-action-btn" id="merge-modal-rotate-btn" title="Girar todo el documento 90°">
+            Girar 90°
+          </button>
+          <button type="button" class="icon-btn" id="merge-modal-close-btn" aria-label="Cerrar vista previa">
+            <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="modal-range-bar">
+        <label class="modal-range-label" for="merge-modal-range-input">Páginas a incluir:</label>
+        <input
+          id="merge-modal-range-input"
+          class="input input-mono modal-range-input"
+          type="text"
+          placeholder="Todas (ej. 1-3, 5)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="toolbar-btn merge-action-btn" id="merge-modal-all-btn">Todas</button>
+        <span class="modal-range-hint meta-mono" id="merge-modal-range-hint" hidden></span>
+      </div>
+
+      <div class="modal-pages-grid" id="merge-modal-pages-grid"></div>
+
+      <footer class="modal-footer">
+        <span class="meta-mono" id="merge-modal-selected-info">0 de 0 seleccionadas</span>
+        <button type="button" class="btn-primary modal-done-btn magnetic" id="merge-modal-done-btn">Listo</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ESPACIO DE TRABAJO 3: EDITOR PDF LOCAL -->
+  <div class="editor-workspace" id="editor-workspace" hidden>
+    <header class="editor-topbar">
+      <div class="editor-topbar-left">
+        <button type="button" class="back-btn magnetic" id="editor-back-btn" title="Volver al inicio">
+          <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M8.75 3L4.75 7L8.75 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Inicio</span>
+        </button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
+        <h2 class="merge-title">Editar PDF</h2>
+        <span class="meta-mono editor-doc-meta" id="editor-doc-meta">Sin documento</span>
+
+        <div class="toolbar-group">
+          <button type="button" class="toolbar-icon-btn" id="editor-undo-btn" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>
+            <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M4.25 4.25L2 6.5L4.25 8.75M2.25 6.5H8.5C10.433 6.5 12 8.067 12 10" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="toolbar-icon-btn" id="editor-redo-btn" title="Rehacer (Ctrl+Y)" aria-label="Rehacer" disabled>
+            <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M9.75 4.25L12 6.5L9.75 8.75M11.75 6.5H5.5C3.567 6.5 2 8.067 2 10" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-tools" role="toolbar" aria-label="Herramientas de edición">
+        <button type="button" class="editor-tool-btn is-active" data-tool="select" title="Seleccionar y mover (V)">
+          <span>Mover</span>
+        </button>
+        <span class="editor-tools-sep" aria-hidden="true"></span>
+        <button type="button" class="editor-tool-btn" data-tool="edit-text" title="Editar texto existente en el PDF (E)">
+          <span>Editar texto</span>
+        </button>
+        <button type="button" class="editor-tool-btn" data-tool="text" title="Añadir nuevo cuadro de texto (T)">
+          <span>Añadir texto</span>
+        </button>
+        <span class="editor-tools-sep" aria-hidden="true"></span>
+        <button type="button" class="editor-tool-btn" data-tool="sign" title="Agregar firma manuscrita, escrita o imagen (S)">
+          <span>Firmar</span>
+        </button>
+        <button type="button" class="editor-tool-btn" data-tool="image" title="Insertar imagen o sello (I)">
+          <span>Imagen</span>
+        </button>
+        <button type="button" class="editor-tool-btn" data-tool="whiteout" title="Blanquear o cubrir contenido (W)">
+          <span>Blanquear</span>
+        </button>
+        <span class="editor-tools-sep" aria-hidden="true"></span>
+        <button type="button" class="editor-tool-btn" data-tool="annotate" title="Resaltar, subrayar, tachar o dibujar (A)">
+          <span>Anotar</span>
+        </button>
+        <button type="button" class="editor-tool-btn" data-tool="shape" title="Formas, flechas y símbolos (F)">
+          <span>Formas</span>
+        </button>
+        <button type="button" class="editor-tool-btn" data-tool="link" title="Agregar enlace URL o a página (L)">
+          <span>Enlace</span>
+        </button>
+      </div>
+
+      <div class="editor-topbar-right">
+        <input
+          id="editor-file-input"
+          type="file"
+          accept=".pdf,application/pdf,.jpg,.jpeg,.png,image/jpeg,image/png"
+          multiple
+          hidden
+        />
+        <input
+          id="editor-image-input"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+          hidden
+        />
+
+        <button type="button" class="toolbar-btn merge-action-btn" id="editor-search-toggle-btn" disabled title="Buscar y reemplazar texto (Ctrl+F)">
+          <span>Buscar</span>
+        </button>
+        <button type="button" class="toolbar-btn merge-action-btn" id="editor-add-file-btn" title="Abrir PDF o anexar más páginas">
+          <span>+ Archivo</span>
+        </button>
+        <span class="toolbar-sep editor-topbar-sep" id="editor-clear-sep" aria-hidden="true" hidden></span>
+        <button type="button" class="toolbar-btn merge-action-btn editor-clear-btn" id="editor-clear-doc-btn" hidden title="Eliminar documento actual y volver a cargar">
+          <span>Eliminar PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="editor-body">
+      <aside class="editor-thumbs-panel" id="editor-thumbs-panel" aria-label="Páginas del documento">
+        <div class="editor-thumbs-header">
+          <span class="section-label">Páginas (<span id="editor-page-count">0</span>)</span>
+          <button type="button" class="text-btn" id="editor-add-blank-btn" title="Agregar página en blanco">+ Blanca</button>
+        </div>
+        <ul class="editor-thumbs-list" id="editor-thumbs-list">
+          <li class="editor-thumbs-empty" id="editor-thumbs-empty">Sin páginas</li>
+        </ul>
+      </aside>
+
+      <main class="editor-stage" id="editor-stage" aria-label="Lienzo de edición">
+        <div class="status-banner editor-error-banner" id="editor-error-banner" role="alert" hidden>
+          <span id="editor-error-text"></span>
+          <button type="button" class="icon-btn" id="editor-dismiss-error-btn" aria-label="Cerrar aviso">
+            <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="merge-empty" id="editor-empty">
+          <h3 class="merge-empty-title">Editor PDF local</h3>
+          <p class="merge-empty-subtitle">
+            Edita o añade texto, firma, resalta, inserta imágenes o sellos, blanquea zonas, crea enlaces y reorganiza páginas en tu navegador.
+          </p>
+          <div class="editor-empty-actions">
+            <button type="button" class="btn-primary merge-empty-cta magnetic glow-surface" id="editor-empty-upload-btn">
+              Seleccionar PDF o imagen
+            </button>
+            <button type="button" class="btn-secondary editor-blank-cta magnetic" id="editor-start-blank-btn">
+              Documento en blanco
+            </button>
+          </div>
+          <p class="merge-empty-hint">o arrastra y suelta tus archivos aquí · Sin límites ni subida a servidores</p>
+        </div>
+
+        <div class="editor-canvas-shell" id="editor-canvas-shell" hidden>
+          <div class="editor-page-bar" id="editor-page-bar">
+            <span class="meta-mono" id="editor-page-indicator">Página 1</span>
+            <div class="editor-page-bar-actions">
+              <button type="button" class="toolbar-btn merge-action-btn" id="editor-page-rot-left" title="Girar página 90° a la izquierda">↺ 90°</button>
+              <button type="button" class="toolbar-btn merge-action-btn" id="editor-page-rot-right" title="Girar página 90° a la derecha">↻ 90°</button>
+              <button type="button" class="toolbar-btn merge-action-btn" id="editor-page-dup" title="Duplicar esta página">Duplicar</button>
+              <button type="button" class="toolbar-btn merge-action-btn is-danger-text" id="editor-page-del" title="Eliminar esta página">Eliminar</button>
+            </div>
+          </div>
+
+          <div class="editor-canvas-wrap" id="editor-canvas-wrap">
+            <div class="editor-sheet" id="editor-sheet">
+              <canvas id="editor-pdf-canvas"></canvas>
+              <canvas id="editor-overlay-canvas"></canvas>
+              <div class="editor-interaction-layer" id="editor-interaction-layer"></div>
+              <textarea
+                class="editor-inline-textarea"
+                id="editor-inline-textarea"
+                hidden
+                spellcheck="false"
+                aria-label="Editor de texto directo"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="editor-zoom-hud" id="editor-zoom-bar" role="toolbar" aria-label="Zoom y navegación de página">
+            <div class="editor-hud-nav">
+              <button type="button" class="editor-hud-icon-btn" id="editor-nav-prev" title="Página anterior" aria-label="Página anterior">
+                <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M8.5 3.5L5 7L8.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <span class="editor-hud-page meta-mono" id="editor-nav-label">1 / 1</span>
+              <button type="button" class="editor-hud-icon-btn" id="editor-nav-next" title="Página siguiente" aria-label="Página siguiente">
+                <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M5.5 3.5L9 7L5.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <span class="editor-hud-sep" aria-hidden="true"></span>
+
+            <button type="button" class="editor-hud-icon-btn" id="editor-zoom-out-btn" title="Alejar (Ctrl + -)" aria-label="Alejar" disabled>
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3.25 7H10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <div class="editor-zoom-menu-wrap" id="editor-zoom-menu-wrap">
+              <button
+                type="button"
+                class="editor-hud-pct-btn meta-mono"
+                id="editor-zoom-pct-btn"
+                title="Presets de zoom"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                disabled
+              >
+                100%
+              </button>
+              <div class="editor-zoom-menu" id="editor-zoom-menu" role="menu" aria-label="Presets de zoom" hidden>
+                <button type="button" class="editor-zoom-menu-item" role="menuitem" data-zoom-preset="fit-width">
+                  <span>Ajustar al ancho</span>
+                </button>
+                <button type="button" class="editor-zoom-menu-item" role="menuitem" data-zoom-preset="fit-page">
+                  <span>Ajustar página completa</span>
+                </button>
+                <div class="editor-zoom-menu-sep" role="separator"></div>
+                <button type="button" class="editor-zoom-menu-item" role="menuitem" data-zoom-preset="0.75">
+                  <span class="meta-mono">75%</span>
+                </button>
+                <button type="button" class="editor-zoom-menu-item" role="menuitem" data-zoom-preset="1">
+                  <span class="meta-mono">100%</span>
+                </button>
+                <button type="button" class="editor-zoom-menu-item" role="menuitem" data-zoom-preset="1.25">
+                  <span class="meta-mono">125%</span>
+                </button>
+                <button type="button" class="editor-zoom-menu-item" role="menuitem" data-zoom-preset="1.5">
+                  <span class="meta-mono">150%</span>
+                </button>
+                <button type="button" class="editor-zoom-menu-item" role="menuitem" data-zoom-preset="2">
+                  <span class="meta-mono">200%</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="editor-hud-icon-btn" id="editor-zoom-in-btn" title="Acercar (Ctrl + +)" aria-label="Acercar" disabled>
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 3.25V10.75M3.25 7H10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <span class="editor-hud-sep" aria-hidden="true"></span>
+
+            <button type="button" class="editor-hud-fit-btn" id="editor-zoom-fit-btn" title="Ajustar página al lienzo (Ctrl + 0)" disabled>
+              Ajustar
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="editor-sidebar" aria-label="Inspector y exportación">
+        <div class="editor-search-panel" id="editor-search-panel" hidden>
+          <div class="settings-header">
+            <span class="section-label">Buscar y reemplazar</span>
+            <button type="button" class="text-btn" id="editor-search-close-btn">Cerrar</button>
+          </div>
+          <div class="field">
+            <label for="editor-find-input">Buscar texto</label>
+            <input id="editor-find-input" class="input" type="text" placeholder="Ej. Nombre o monto..." autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="editor-replace-input">Reemplazar por</label>
+            <input id="editor-replace-input" class="input" type="text" placeholder="Texto nuevo..." autocomplete="off" />
+          </div>
+          <label class="switch-row switch-row-compact" for="editor-search-case">
+            <span class="switch-text">Distinguir mayúsculas</span>
+            <span class="ios-switch">
+              <input id="editor-search-case" type="checkbox" />
+              <span class="ios-switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <div class="editor-search-nav">
+            <span class="meta-mono" id="editor-search-count">0 / 0</span>
+            <div class="editor-search-btns">
+              <button type="button" class="toolbar-btn merge-action-btn" id="editor-search-prev" disabled>Ant.</button>
+              <button type="button" class="toolbar-btn merge-action-btn" id="editor-search-next" disabled>Sig.</button>
+            </div>
+          </div>
+          <div class="editor-search-actions">
+            <button type="button" class="btn-secondary" id="editor-replace-one-btn" disabled>Reemplazar</button>
+            <button type="button" class="btn-secondary" id="editor-replace-all-btn" disabled>Reemplazar todo</button>
+          </div>
+        </div>
+
+        <div class="editor-inspector-scroll" id="editor-inspector">
+          <div class="editor-inspector-empty">
+            Abre un documento o elige una herramienta arriba para comenzar.
+          </div>
+        </div>
+
+        <div class="right-footer">
+          <div class="editor-export-row">
+            <span class="meta-mono" id="editor-export-summary">0 páginas · 0 ediciones</span>
+          </div>
+          <div class="field">
+            <label for="editor-output-filename">Nombre del archivo editado</label>
+            <input
+              id="editor-output-filename"
+              class="input input-mono"
+              type="text"
+              value="Documento_editado.pdf"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <button type="button" class="btn-primary magnetic glow-surface" id="editor-download-btn" disabled>
+            Descargar PDF editado
+          </button>
+          <p class="footer-note" id="editor-footer-note">
+            Todas las ediciones se exportan localmente sin pérdida vectorial.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ESPACIO DE TRABAJO 4: FOLIADOR JUDICIAL REALISTA -->
+  <div class="workspace foliador-workspace" id="foliador-workspace" hidden>
+    <aside class="panel-left" aria-label="Documentos y cola de foliación">
+      <div class="panel-header">
+        <div class="panel-header-row">
+          <button type="button" class="back-btn magnetic" id="foliar-back-btn" title="Volver al inicio">
+            <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M8.75 3L4.75 7L8.75 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Inicio</span>
+          </button>
+        </div>
+        <h2 class="panel-title">Foliar PDF</h2>
+        <p class="panel-subtitle">Caligrafía realista a bolígrafo · 100 % local</p>
+      </div>
+
+      <div class="left-body">
+        <label class="dropzone glow-surface" id="foliar-dropzone" for="foliar-file-input">
+          <input
+            id="foliar-file-input"
+            type="file"
+            accept=".pdf,application/pdf,.jpg,.jpeg,.png,image/jpeg,image/png"
+            multiple
+            hidden
+          />
+          <svg class="icon-18 dropzone-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 13V3.5M10 3.5L6.25 7.25M10 3.5L13.75 7.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3.5 13V15.25C3.5 16.0784 4.17157 16.75 5 16.75H15C15.8284 16.75 16.5 16.0784 16.5 15.25V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="dropzone-text">Arrastra PDFs o imágenes aquí</span>
+          <span class="dropzone-action">Seleccionar archivos</span>
+        </label>
+
+        <div class="status-banner" id="foliar-error-banner" role="alert" hidden>
+          <span id="foliar-error-text"></span>
+          <button type="button" class="icon-btn" id="foliar-dismiss-error-btn" aria-label="Cerrar aviso">
+            <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="section-bar">
+          <span class="section-label">Documentos (<span id="foliar-file-count">0</span>)</span>
+          <button type="button" class="text-btn" id="foliar-clear-btn" hidden>
+            Vaciar
+          </button>
+        </div>
+
+        <ul class="annex-list" id="foliar-file-list" aria-label="Lista de archivos para foliar">
+          <li class="list-empty" id="foliar-list-empty">
+            Sin documentos cargados todavía.
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="panel-center" aria-label="Vista previa de foliación">
+      <div class="preview-toolbar">
+        <div class="toolbar-doc-info">
+          <span class="toolbar-filename" id="foliar-preview-filename">Ningún documento seleccionado</span>
+          <span class="toolbar-page-meta" id="foliar-preview-meta" hidden></span>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="toolbar-group">
+            <button type="button" class="toolbar-icon-btn" id="foliar-prev-page-btn" title="Página anterior" aria-label="Página anterior" disabled>
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M8.5 3.5L5 7L8.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span class="toolbar-counter" id="foliar-page-position-label">Pág. —</span>
+            <button type="button" class="toolbar-icon-btn" id="foliar-next-page-btn" title="Página siguiente" aria-label="Página siguiente" disabled>
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M5.5 3.5L9 7L5.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="toolbar-group">
+            <button type="button" class="toolbar-icon-btn" id="foliar-zoom-out-btn" title="Alejar" aria-label="Alejar" disabled>
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3.25 7H10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button type="button" class="toolbar-btn toolbar-zoom-reset" id="foliar-zoom-fit-btn" title="Ajustar al lienzo" disabled>
+              Ajustar
+            </button>
+            <button type="button" class="toolbar-icon-btn" id="foliar-zoom-in-btn" title="Acercar" aria-label="Acercar" disabled>
+              <svg class="icon-14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 3.25V10.75M3.25 7H10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-label-status">
+          <span class="toolbar-label-caption">Folio:</span>
+          <span class="toolbar-label-value" id="foliar-active-folio-label">—</span>
+        </div>
+      </div>
+
+      <div class="preview-canvas-area" id="foliar-canvas-area">
+        <div class="foliar-empty-stage" id="foliar-empty-state">
+          <div class="foliar-empty-head">
+            <p class="empty-title">Carga PDFs o imágenes para foliar</p>
+            <p class="empty-subtitle">
+              Sube el expediente completo o varios documentos para unirlos, rotular anexos e imprimir folios manuscritos únicos por página.
+            </p>
+            <button type="button" class="btn-secondary empty-upload-btn magnetic" id="foliar-empty-upload-btn">
+              Seleccionar archivos PDF o imágenes
+            </button>
+          </div>
+
+          <div class="foliar-sampler-card glow-surface">
+            <div class="foliar-sampler-head">
+              <span class="section-label">Vista previa del trazo real</span>
+              <div class="foliar-sampler-controls">
+                <label class="foliar-inline-label" for="foliar-sample-num">Probar N°</label>
+                <input id="foliar-sample-num" class="input input-mono foliar-num-input" type="text" inputmode="numeric" maxlength="5" value="55" />
+                <button type="button" class="toolbar-btn foliar-seed-btn" id="foliar-randomize-btn">Nueva variación</button>
+              </div>
+            </div>
+            <div class="foliar-sampler-canvases">
+              <div class="foliar-paper-well">
+                <canvas id="foliar-sample-stroke" width="320" height="118"></canvas>
+                <span class="foliar-paper-caption">Los dígitos repetidos (55, 44, 33, 11) nunca son clones idénticos.</span>
+              </div>
+              <div class="foliar-paper-well">
+                <canvas id="foliar-sample-grid" width="360" height="136"></canvas>
+                <span class="foliar-paper-caption">Muestrario orgánico (0–9) según tinta seleccionada.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-page-frame" id="foliar-page-frame" hidden>
+          <canvas id="foliar-preview-canvas"></canvas>
+        </div>
+      </div>
+    </main>
+
+    <aside class="panel-right" aria-label="Configuración y descarga del foliador">
+      <div class="right-top foliar-settings-scroll">
+        <div class="right-header">
+          <h2 class="panel-title">Configuración de foliación</h2>
+          <p class="panel-subtitle" id="foliar-summary">0 archivos · 0 páginas</p>
+        </div>
+
+        <div class="foliar-settings-body">
+          <div class="field">
+            <span>Sentido de numeración</span>
+            <div class="segmented" role="group" aria-label="Sentido de numeración">
+              <button type="button" class="seg-btn is-active" data-foliar-dir="reverse">Inverso (N → 1)</button>
+              <button type="button" class="seg-btn" data-foliar-dir="normal">Normal (1 → N)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Ubicación del folio</span>
+            <div class="foliar-pos-grid" role="group" aria-label="Ubicación del folio">
+              <button type="button" class="corner-btn is-active" data-foliar-pos="bottom-right">Inf. der.</button>
+              <button type="button" class="corner-btn" data-foliar-pos="bottom-center">Inf. centro</button>
+              <button type="button" class="corner-btn" data-foliar-pos="top-right">Sup. der.</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Tinta de bolígrafo</span>
+            <div class="foliar-ink-grid" role="group" aria-label="Color de tinta de bolígrafo">
+              <button type="button" class="foliar-ink-btn is-active" data-foliar-ink="indigo">
+                <span class="foliar-ink-dot" style="background:#26247c" aria-hidden="true"></span>
+                <span>BIC Índigo</span>
+              </button>
+              <button type="button" class="foliar-ink-btn" data-foliar-ink="royal">
+                <span class="foliar-ink-dot" style="background:#1c3ba8" aria-hidden="true"></span>
+                <span>Azul</span>
+              </button>
+              <button type="button" class="foliar-ink-btn" data-foliar-ink="black">
+                <span class="foliar-ink-dot" style="background:#1c1c1e" aria-hidden="true"></span>
+                <span>Negro</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="foliar-two-cols">
+            <div class="field">
+              <label for="foliar-size-input">Tamaño (pt)</label>
+              <input id="foliar-size-input" class="input input-mono" type="number" min="16" max="54" value="30" />
+            </div>
+            <div class="field">
+              <label for="foliar-start-input">Folio base</label>
+              <input id="foliar-start-input" class="input input-mono" type="number" min="1" max="99999" value="1" />
+            </div>
+          </div>
+
+          <div class="foliar-mini-card">
+            <div class="foliar-mini-head">
+              <span class="section-label">Trazo en vivo</span>
+              <div class="foliar-mini-actions">
+                <input id="foliar-mini-num" class="input input-mono foliar-mini-num" type="text" inputmode="numeric" maxlength="5" value="55" aria-label="Número de muestra" />
+                <button type="button" class="text-btn" id="foliar-mini-randomize-btn">Variar</button>
+              </div>
+            </div>
+            <div class="foliar-mini-well">
+              <canvas id="foliar-mini-canvas" width="220" height="68"></canvas>
+            </div>
+          </div>
+
+          <div class="foliar-switches-block">
+            <label class="switch-row switch-row-compact" for="foliar-reverse-print-input" title="Imprime desde la última página hacia la primera para bandeja de salida ordenada.">
+              <span class="switch-text">Orden inverso para impresora</span>
+              <span class="ios-switch">
+                <input id="foliar-reverse-print-input" type="checkbox" checked />
+                <span class="ios-switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="switch-row switch-row-compact" for="foliar-smart-pos-input" title="Analiza píxeles en la zona de destino para ubicar el folio sin pisar sellos ni textos.">
+              <span class="switch-text">Detectar espacio libre</span>
+              <span class="ios-switch">
+                <input id="foliar-smart-pos-input" type="checkbox" checked />
+                <span class="ios-switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="switch-row switch-row-compact" for="foliar-white-bg-input" title="Coloca un respaldo claro suave bajo el trazo para evitar interferencia de bordes o fondos.">
+              <span class="switch-text">Fondo limpio bajo el número</span>
+              <span class="ios-switch">
+                <input id="foliar-white-bg-input" type="checkbox" checked />
+                <span class="ios-switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <label class="switch-row switch-row-compact" for="foliar-normalize-a4-input" title="Gira 90° en sentido antihorario las páginas horizontales y las encuadra en A4 vertical con margen inferior.">
+              <span class="switch-text">Rotar horizontales a A4</span>
+              <span class="ios-switch">
+                <input id="foliar-normalize-a4-input" type="checkbox" />
+                <span class="ios-switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-footer">
+        <div class="field">
+          <label for="foliar-output-filename">Nombre del archivo final</label>
+          <input
+            id="foliar-output-filename"
+            class="input input-mono"
+            type="text"
+            value="Expediente_Foliado.pdf"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <button type="button" class="btn-primary magnetic glow-surface" id="foliar-download-btn" disabled>
+          Generar y descargar PDF foliado
+        </button>
+
+        <p class="footer-note" id="foliar-footer-note">
+          Variación orgánica dígito a dígito · 100 % local.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL PARA CREAR FIRMA (DIBUJAR / ESCRIBIR / IMAGEN) -->
+  <div class="modal-backdrop" id="editor-sign-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sign-modal-title">
+    <div class="modal-sheet modal-sheet-sign">
+      <div class="sheet-grabber" aria-hidden="true"><span></span></div>
+      <header class="modal-header">
+        <h3 class="modal-title" id="sign-modal-title">Crear firma</h3>
+        <button type="button" class="icon-btn" id="editor-sign-close-btn" aria-label="Cerrar">
+          <svg class="icon-16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="sign-tabs">
+        <div class="segmented sign-segmented" role="tablist">
+          <button type="button" class="seg-btn is-active" data-sign-tab="draw" role="tab">Dibujar</button>
+          <button type="button" class="seg-btn" data-sign-tab="type" role="tab">Escribir</button>
+          <button type="button" class="seg-btn" data-sign-tab="upload" role="tab">Imagen</button>
+        </div>
+      </div>
+
+      <div class="sign-body">
+        <div class="sign-pane" id="sign-pane-draw">
+          <div class="sign-pad-toolbar">
+            <div class="sign-colors">
+              <button type="button" class="sign-color-dot is-active" data-sign-color="#1C1C1E" style="background:#1C1C1E" aria-label="Tinta negra"></button>
+              <button type="button" class="sign-color-dot" data-sign-color="#0F3D91" style="background:#0F3D91" aria-label="Tinta azul"></button>
+              <button type="button" class="sign-color-dot" data-sign-color="#B91C1C" style="background:#B91C1C" aria-label="Tinta roja"></button>
+            </div>
+            <button type="button" class="text-btn" id="sign-pad-clear-btn">Limpiar</button>
+          </div>
+          <canvas id="sign-pad-canvas" class="sign-pad-canvas" width="520" height="190"></canvas>
+        </div>
+
+        <div class="sign-pane" id="sign-pane-type" hidden>
+          <div class="field">
+            <label for="sign-type-input">Escribe tu nombre</label>
+            <input id="sign-type-input" class="input" type="text" placeholder="Ej. María Fernanda López" autocomplete="off" />
+          </div>
+          <div class="sign-styles-row">
+            <button type="button" class="toolbar-btn merge-action-btn is-active" data-sign-style="elegant">Elegante</button>
+            <button type="button" class="toolbar-btn merge-action-btn" data-sign-style="classic">Clásica</button>
+            <button type="button" class="toolbar-btn merge-action-btn" data-sign-style="modern">Moderna</button>
+            <button type="button" class="toolbar-btn merge-action-btn" data-sign-style="mono">Sello</button>
+          </div>
+          <canvas id="sign-type-preview" class="sign-pad-canvas" width="520" height="140"></canvas>
+        </div>
+
+        <div class="sign-pane" id="sign-pane-upload" hidden>
+          <input id="sign-upload-input" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden />
+          <button type="button" class="btn-secondary" id="sign-upload-btn">Seleccionar imagen de firma (PNG / JPG)</button>
+          <canvas id="sign-upload-preview" class="sign-pad-canvas" width="520" height="150"></canvas>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-secondary modal-done-btn" id="editor-sign-cancel-btn">Cancelar</button>
+        <button type="button" class="btn-primary modal-done-btn magnetic" id="editor-sign-save-btn">Usar firma</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- DOCK MÓVIL DE NAVEGACIÓN ENTRE PANELES DEL ESPACIO DE TRABAJO -->
+  <nav class="mobile-bottom-dock mobile-ws-dock" id="mobile-ws-dock" hidden aria-label="Paneles del espacio de trabajo"></nav>
+
+  <!-- ORDEN DE CARGA DESACOPLADO -->
+  <script src="js/core/pdf-shared.js"></script>
+  <script src="js/core/font-engine.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/modules/anexos.js"></script>
+  <script src="js/modules/merge.js"></script>
+  <script src="js/modules/foliador.js"></script>
+  <script src="js/modules/editor.js"></script>
+</body>
+</html>
